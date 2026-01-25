@@ -8,6 +8,7 @@ import (
 	"github.com/yunarsuanto/base-go/repositories/permission_repository"
 	"github.com/yunarsuanto/base-go/repositories/role_permission_repository"
 	"github.com/yunarsuanto/base-go/repositories/role_repository"
+	"github.com/yunarsuanto/base-go/repositories/user_progress_repository"
 	"github.com/yunarsuanto/base-go/repositories/user_repository"
 	"github.com/yunarsuanto/base-go/repositories/user_role_repository"
 )
@@ -22,6 +23,7 @@ type RepoCtx struct {
 	CategoryLessonRepo category_lesson_repository.CategoryLessonRepositoryInterface
 	LessonRepo         lesson_repository.LessonRepositoryInterface
 	LessonItemRepo     lesson_item_repository.LessonItemRepositoryInterface
+	UserProgressRepo   user_progress_repository.UsersProgressRepositoryInterface
 }
 
 func InitRepoCtx() *RepoCtx {
@@ -35,5 +37,6 @@ func InitRepoCtx() *RepoCtx {
 		CategoryLessonRepo: category_lesson_repository.NewCategoryLessonRepository(),
 		LessonRepo:         lesson_repository.NewLessonRepository(),
 		LessonItemRepo:     lesson_item_repository.NewLessonItemRepository(),
+		UserProgressRepo:   user_progress_repository.NewUsersProgressRepository(),
 	}
 }

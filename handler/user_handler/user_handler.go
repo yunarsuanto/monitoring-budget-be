@@ -27,13 +27,13 @@ func (a handler) ListUser(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var in listUserRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeUrlQueryParams(&in, r.URL.Query())
 	if errs != nil {
@@ -83,13 +83,13 @@ func (a handler) DetailUser(w http.ResponseWriter, r *http.Request) {
 	var in detailUserRequest
 	vars := mux.Vars(r)
 	in.Id = vars["id"]
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	req := objects.DetailUserRequest(in)
 	data, errs := a.UserService.DetailUser(ctx, req)
@@ -163,13 +163,13 @@ func (a handler) CreateUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in createUserRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -203,13 +203,13 @@ func (a handler) UpdateUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in updateUserRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -243,13 +243,13 @@ func (a handler) DeleteUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in deleteUserRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {

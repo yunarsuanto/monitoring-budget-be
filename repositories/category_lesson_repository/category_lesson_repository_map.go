@@ -5,19 +5,24 @@ import (
 	"strings"
 )
 
-func mapQueryFilterListCategoryLesson(search string, params *[]any) (string, error) {
-	var result string
-	var filterArray []string
-
+func mapQueryFilterListCategoryLesson(search string, params *[]any, categoryLessonType string) (string, error) {
+	var filters []string
 	if search != "" {
-		searchParams := fmt.Sprintf("%%%s%%", search)
-		filterArray = append(filterArray, "u.title LIKE $1")
-		(*params) = append((*params), searchParams)
+		*params = append(*params, "%"+search+"%")
+		filters = append(
+			filters,
+			fmt.Sprintf("u.title ILIKE $%d", len(*params)),
+		)
 	}
 
-	result = strings.Join(filterArray, " AND ")
-	if result != "" {
-		result = fmt.Sprintf("WHERE %s", result)
+	if categoryLessonType != "" {
+		*params = append(*params, categoryLessonType)
+		filters = append(filters, fmt.Sprintf("u.category_lesson_type = $%d", len(*params)))
 	}
-	return result, nil
+
+	if len(filters) == 0 {
+		return "", nil
+	}
+
+	return "WHERE " + strings.Join(filters, " AND "), nil
 }

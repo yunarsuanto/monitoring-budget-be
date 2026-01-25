@@ -18,13 +18,13 @@ func (a handler) Login(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 	var in loginRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs := utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -64,13 +64,13 @@ func (a handler) LoginWithGoogle(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 	var in loginWithGoogleRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs := utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -105,13 +105,13 @@ func (a handler) Verify(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 	var in verifyRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs := utils.DecodeJson(&in, r.Body)
 	if errs != nil {

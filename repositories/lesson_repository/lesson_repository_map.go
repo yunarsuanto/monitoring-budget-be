@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-func mapQueryFilterListLesson(search string, params *[]any, categoryLessonId string) (string, error) {
+func mapQueryFilterListLesson(search string, params *[]any, categoryLessonId string, lessonId string) (string, error) {
 	var result string
 	var filterArray []string
 
@@ -18,6 +18,11 @@ func mapQueryFilterListLesson(search string, params *[]any, categoryLessonId str
 	if categoryLessonId != "" {
 		filterArray = append(filterArray, fmt.Sprintf(`u.category_lesson_id = $%d`, len(*params)+1))
 		(*params) = append((*params), categoryLessonId)
+	}
+
+	if lessonId != "" {
+		filterArray = append(filterArray, fmt.Sprintf(`u.lesson_id = $%d`, len(*params)+1))
+		(*params) = append((*params), lessonId)
 	}
 
 	result = strings.Join(filterArray, " AND ")

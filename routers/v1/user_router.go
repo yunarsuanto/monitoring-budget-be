@@ -17,9 +17,7 @@ func userRouter(handlerCtx *handler.HandlerCtx, mw middleware.MiddlewareInterfac
 
 	a.HandleFunc("/lesson/get", handlerCtx.LessonHandler.ListLesson).Methods(http.MethodGet)
 	a.HandleFunc("/lesson/detail/{id}", handlerCtx.LessonHandler.DetailLesson).Methods(http.MethodGet)
-
-	a.HandleFunc("/lesson-item/get", handlerCtx.LessonItemHandler.ListLessonItem).Methods(http.MethodGet)
-	a.HandleFunc("/lesson-item/detail/{id}", handlerCtx.LessonItemHandler.DetailLessonItem).Methods(http.MethodGet)
+	a.HandleFunc("/lesson/completed/{id}", handlerCtx.LessonHandler.CompletedLesson).Methods(http.MethodPost)
 
 	// a.HandleFunc("/location/province/get", handlerCtx.GeneralLocationHandler.GetListProvince).Methods(http.MethodGet)
 	// a.HandleFunc(utils.ParsePath("/notification/%s/detail", constants.IdPathVariable), handlerCtx.GeneralNotificationHandler.GetDetail).Methods(http.MethodGet)

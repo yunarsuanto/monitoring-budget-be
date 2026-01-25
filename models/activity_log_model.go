@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-const ActivityLogDataName = "log aktivitas"
+const ActivityLogDataName = "log_activity"
 
 type GetActivityLog struct {
 	Id           string    `db:"id"`

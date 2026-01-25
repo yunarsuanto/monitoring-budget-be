@@ -3,11 +3,13 @@ package models
 const CategoryLessonDataName = "category_lesson"
 
 type ListCategoryLesson struct {
-	Id                 string `db:"id"`
-	Title              string `db:"title"`
-	Description        string `db:"description"`
-	CategoryLessonType string `db:"category_lesson_type"`
-	Media              string `db:"media"`
+	Id                 string  `db:"id"`
+	Title              string  `db:"title"`
+	Description        string  `db:"description"`
+	CategoryLessonType string  `db:"category_lesson_type"`
+	Media              string  `db:"media"`
+	CreatedAt          string  `db:"created_at"`
+	UpdatedAt          *string `db:"updated_at"`
 }
 
 func (ListCategoryLesson) ColumnQuery() string {
@@ -16,7 +18,9 @@ func (ListCategoryLesson) ColumnQuery() string {
 		u.title,
 		u.description,
 		u.category_lesson_type,
-		u.media
+		u.media,
+		u.created_at,
+		u.updated_at
 	`
 }
 

@@ -27,13 +27,13 @@ func (a handler) ListRole(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var in listRoleRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeUrlQueryParams(&in, r.URL.Query())
 	if errs != nil {
@@ -83,13 +83,13 @@ func (a handler) DetailRole(w http.ResponseWriter, r *http.Request) {
 	var in detailRoleRequest
 	vars := mux.Vars(r)
 	in.Id = vars["id"]
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	req := objects.DetailRoleRequest(in)
 	data, errs := a.RoleService.DetailRole(ctx, req)
@@ -133,13 +133,13 @@ func (a handler) CreateRole(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in createRoleRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -173,13 +173,13 @@ func (a handler) UpdateRole(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in updateRoleRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -213,13 +213,13 @@ func (a handler) DeleteRole(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in deleteRoleRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {

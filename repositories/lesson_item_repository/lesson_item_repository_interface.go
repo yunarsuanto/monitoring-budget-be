@@ -18,6 +18,9 @@ type LessonItemRepositoryInterface interface {
 	DeleteLessonItem(ctx context.Context, tx *sqlx.Tx, data models.DeleteLessonItem) *constants.ErrorResponse
 
 	BulkCreateLessonItem(ctx context.Context, tx *sqlx.Tx, data []models.BulkCreateLessonItem) *constants.ErrorResponse
+	UpsertAssignGroup(ctx context.Context, tx *sqlx.Tx, data models.UpsertAssignGroup) *constants.ErrorResponse
+
+	ListLessonItemGroupByLessonItemGroupId(ctx context.Context, tx *sqlx.Tx, pagination *objects.Pagination, lessonItemGroupIds []string) ([]models.ListLessonItemGroup, *constants.ErrorResponse)
 }
 
 func NewLessonItemRepository() LessonItemRepositoryInterface {

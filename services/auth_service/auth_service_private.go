@@ -84,3 +84,20 @@ func (a service) generateToken(ctx context.Context, platform, fcmToken string, u
 
 	return result, nil
 }
+
+func (a service) ensureUserRole(ctx context.Context, tx *sqlx.Tx, userId string) *constants.ErrorResponse {
+	roles, errs := a.RoleRepo.ListRole(ctx, tx, &objects.Pagination{
+		Limit:  1,
+		Page:   1,
+		Search: "user",
+	})
+	if errs != nil {
+		return errs
+	}
+
+	return a.UserRoleRepo.UpsertUserRole(ctx, tx, models.UpsertUserRoleRequest{
+		UserId:   userId,
+		RoleId:   roles[0].Id,
+		IsActive: true,
+	})
+}

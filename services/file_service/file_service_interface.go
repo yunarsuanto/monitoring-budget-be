@@ -11,6 +11,7 @@ import (
 
 type FileServiceInterface interface {
 	UploadMultipart(ctx context.Context, data objects.FileUploadMultipartRequest) (objects.FileUpload, *constants.ErrorResponse)
+	UploadMultipartLottie(ctx context.Context, data objects.FileUploadMultipartRequest) (objects.FileUpload, *constants.ErrorResponse)
 	UploadBase64(ctx context.Context, data objects.FileUploadBase64Request) (objects.FileUpload, *constants.ErrorResponse)
 	GetUrl(ctx context.Context, data objects.FileGetUrlRequest) (objects.FileGetUrl, *constants.ErrorResponse)
 }

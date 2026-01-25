@@ -10,6 +10,7 @@ import (
 
 type listCategoryLessonRequest struct {
 	common_input_handler.PaginationRequest
+	CategoryLessonType string `schema:"category_lesson_type"`
 }
 
 type listCategoryLessonResponse struct {
@@ -87,8 +88,8 @@ type deleteCategoryLessonResponseData struct {
 }
 
 type listCategoryLessonPublicResponse struct {
-	Meta common_input_handler.Meta            `json:"meta"`
-	Data listCategoryLessonPublicResponseData `json:"data"`
+	Meta common_input_handler.Meta              `json:"meta"`
+	Data []listCategoryLessonPublicResponseData `json:"data"`
 }
 
 type listCategoryLessonPublicResponseData struct {
@@ -98,23 +99,31 @@ type listCategoryLessonPublicResponseData struct {
 	CategoryLessonType string                                       `json:"category_lesson_type"`
 	Media              string                                       `json:"media"`
 	Lessons            []listCategoryLessonPublicResponseDataLesson `json:"lessons"`
+	CreatedAt          string                                       `json:"created_at"`
+	UpdatedAt          string                                       `json:"updated_at"`
 }
 
 type listCategoryLessonPublicResponseDataLesson struct {
-	Id                 string                                           `json:"id"`
-	Title              string                                           `json:"title"`
-	Description        string                                           `json:"description"`
-	CategoryLessonType string                                           `json:"category_lesson_type"`
-	Media              string                                           `json:"media"`
-	Level              uint32                                           `json:"level"`
-	Items              []listCategoryLessonPublicResponseDataLessonItem `json:"items"`
+	Id          string                                           `json:"id"`
+	Title       string                                           `json:"title"`
+	Description string                                           `json:"description"`
+	LessonType  string                                           `json:"lesson_type"`
+	Media       string                                           `json:"media"`
+	Level       uint32                                           `json:"level"`
+	CreatedAt   string                                           `json:"created_at"`
+	UpdatedAt   string                                           `json:"updated_at"`
+	Items       []listCategoryLessonPublicResponseDataLessonItem `json:"items"`
 }
 
 type listCategoryLessonPublicResponseDataLessonItem struct {
-	Id      string `json:"id"`
-	Content string `json:"content"`
-	Order   uint32 `json:"order"`
-	Media   string `json:"media"`
+	Id        string `json:"id"`
+	Content   string `json:"content"`
+	Order     uint32 `json:"order"`
+	Media     string `json:"media"`
+	IsDone    bool   `json:"is_done"`
+	Thumbnail string `json:"thumbnail"`
+	CreatedAt string `json:"created_at"`
+	UpdatedAt string `json:"updated_at"`
 }
 
 func (a handler) checkPermission(ctx context.Context, permission string) *constants.ErrorResponse {

@@ -16,7 +16,7 @@ type service struct {
 	*infra.InfraCtx
 }
 
-func (a service) ListCategoryLesson(ctx context.Context, pagination *objects.Pagination) ([]objects.ListCategoryLessonResponse, *constants.ErrorResponse) {
+func (a service) ListCategoryLesson(ctx context.Context, pagination *objects.Pagination, categoryLessonType string) ([]objects.ListCategoryLessonResponse, *constants.ErrorResponse) {
 	var result []objects.ListCategoryLessonResponse
 
 	tx, err := a.Db.Begin(ctx)
@@ -24,7 +24,7 @@ func (a service) ListCategoryLesson(ctx context.Context, pagination *objects.Pag
 		return result, utils.ErrorInternalServer(err.Error())
 	}
 
-	resultData, errs := a.CategoryLessonRepo.ListCategoryLesson(ctx, tx, pagination)
+	resultData, errs := a.CategoryLessonRepo.ListCategoryLesson(ctx, tx, pagination, categoryLessonType)
 	if errs != nil {
 		_ = tx.Rollback()
 		return result, errs
@@ -148,8 +148,8 @@ func (a service) DeleteCategoryLesson(ctx context.Context, req objects.DeleteCat
 	return nil
 }
 
-func (a service) CategoryLessonPublic(ctx context.Context) (objects.ListCategoryLessonPublicResponse, *constants.ErrorResponse) {
-	var result objects.ListCategoryLessonPublicResponse
+func (a service) CategoryLessonPublic(ctx context.Context) ([]objects.ListCategoryLessonPublicResponse, *constants.ErrorResponse) {
+	var result []objects.ListCategoryLessonPublicResponse
 
 	tx, err := a.Db.Begin(ctx)
 	if err != nil {
@@ -162,7 +162,9 @@ func (a service) CategoryLessonPublic(ctx context.Context) (objects.ListCategory
 		return result, errs
 	}
 
-	result = objects.ListCategoryLessonPublicResponse(resultData)
+	for _, v := range resultData {
+		result = append(result, objects.ListCategoryLessonPublicResponse(v))
+	}
 
 	err = tx.Commit()
 	if err != nil {

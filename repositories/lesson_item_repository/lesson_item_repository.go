@@ -26,7 +26,7 @@ func (repository) ListLessonItem(ctx context.Context, tx *sqlx.Tx, pagination *o
 
 	getQuery := fmt.Sprintf("SELECT %s %s %s", query.ColumnQuery(), query.TableQuery(), filterQuery)
 	countQuery := fmt.Sprintf("SELECT COUNT(1) %s %s", query.TableQuery(), filterQuery)
-	if errs := utils.QueryOperation(&getQuery, [][2]string{{"u.content", constants.Ascending}}, pagination.Limit, pagination.Page); errs != nil {
+	if errs := utils.QueryOperation(&getQuery, [][2]string{{"u.order", constants.Ascending}}, pagination.Limit, pagination.Page); errs != nil {
 		return result, errs
 	}
 
@@ -61,7 +61,7 @@ func (repository) ListLessonItemByLessonIds(ctx context.Context, tx *sqlx.Tx, le
 	baseQuery := fmt.Sprintf(`
 		SELECT %s
 		%s
-		WHERE u.lesson_id IN (?)
+		WHERE u.lesson_id IN (?) ORDER BY u.order
 	`, query.ColumnQuery(), query.TableQuery())
 
 	queryWithIn, args, err := sqlx.In(baseQuery, lessonIds)
@@ -155,4 +155,46 @@ func (repository) BulkCreateLessonItem(ctx context.Context, tx *sqlx.Tx, data []
 		return utils.ErrDatabase(err, models.LessonItemDatacontent)
 	}
 	return nil
+}
+func (repository) UpsertAssignGroup(ctx context.Context, tx *sqlx.Tx, data models.UpsertAssignGroup) *constants.ErrorResponse {
+	_, err := tx.NamedExecContext(
+		ctx,
+		data.InsertQuery(),
+		data,
+	)
+	if err != nil {
+		return utils.ErrDatabase(err, models.LessonItemDatacontent)
+	}
+
+	return nil
+}
+
+func (repository) ListLessonItemGroupByLessonItemGroupId(ctx context.Context, tx *sqlx.Tx, pagination *objects.Pagination, lessonItemGroupIds []string) ([]models.ListLessonItemGroup, *constants.ErrorResponse) {
+	var result []models.ListLessonItemGroup
+	var query models.ListLessonItemGroup
+
+	baseQuery := fmt.Sprintf(`
+		SELECT %s
+		%s
+		WHERE u.lesson_group_id IN (?)
+	`, query.ColumnQuery(), query.TableQuery())
+
+	queryWithIn, args, err := sqlx.In(baseQuery, lessonItemGroupIds)
+	if err != nil {
+		return result, utils.ErrDatabase(err, models.LessonItemDatacontent)
+	}
+
+	queryWithIn = tx.Rebind(queryWithIn)
+
+	err = tx.SelectContext(
+		ctx,
+		&result,
+		queryWithIn,
+		args...,
+	)
+	if err != nil {
+		return result, utils.ErrDatabase(err, models.LessonItemDatacontent)
+	}
+
+	return result, nil
 }

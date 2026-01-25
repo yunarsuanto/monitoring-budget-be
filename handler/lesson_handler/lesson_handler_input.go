@@ -40,13 +40,32 @@ type detailLessonResponse struct {
 }
 
 type detailLessonResponseData struct {
-	Id               string `json:"id"`
-	Title            string `json:"title"`
-	Description      string `json:"description"`
-	CategoryLessonId string `json:"category_lesson_id"`
-	LessonType       string `json:"lesson_type"`
-	Media            string `json:"media"`
-	Level            uint32 `json:"level"`
+	Id               string               `json:"id"`
+	Title            string               `json:"title"`
+	Description      string               `json:"description"`
+	CategoryLessonId string               `json:"category_lesson_id"`
+	LessonType       string               `json:"lesson_type"`
+	Media            string               `json:"media"`
+	Level            uint32               `json:"level"`
+	Items            []lessonItemResponse `json:"items"`
+}
+
+type lessonItemResponse struct {
+	Id        string `json:"id"`
+	LessonId  string `json:"lesson_id"`
+	Content   string `json:"content"`
+	Order     uint32 `json:"order"`
+	Media     string `json:"media"`
+	Thumbnail string `json:"thumbnail"`
+	IsDone    bool   `json:"is_done"`
+}
+
+type completedResponse struct {
+	Meta common_input_handler.Meta `json:"meta"`
+	Data *completedResponseData    `json:"data"`
+}
+
+type completedResponseData struct {
 }
 
 type createLessonRequest struct {
@@ -84,6 +103,20 @@ type updateLessonResponse struct {
 type updateLessonResponseData struct {
 }
 
+type upsertGroupRequest struct {
+	LessonId    string `json:"lesson_id" schema:"lesson_id" validate:"required"`
+	Group       uint32 `json:"group" schema:"group" validate:"required"`
+	Description string `json:"description" schema:"description" validate:"required"`
+}
+
+type upsertGroupResponse struct {
+	Meta common_input_handler.Meta `json:"meta"`
+	Data *upsertGroupResponseData  `json:"data"`
+}
+
+type upsertGroupResponseData struct {
+}
+
 type deleteLessonRequest struct {
 	Id string `json:"id" schema:"id" validate:"required,uuid"`
 }
@@ -109,6 +142,53 @@ type copyLessonResponse struct {
 
 type copyLessonResponseData struct {
 }
+
+type listLessonGroupRequest struct {
+	common_input_handler.PaginationRequest
+	LessonId string `schema:"lesson_id" validate:"required,uuid"`
+}
+
+type listLessonGroupResponse struct {
+	Meta       common_input_handler.Meta        `json:"meta"`
+	Pagination *common_input_handler.Pagination `json:"pagination"`
+	Data       []*listLessonGroupResponseData   `json:"data"`
+}
+
+type listLessonGroupResponseData struct {
+	Id          string                    `json:"id"`
+	Group       uint32                    `json:"group"`
+	Description string                    `json:"description"`
+	LessonId    string                    `json:"lesson_id"`
+	LessonTitle string                    `json:"lesson_title"`
+	LessonItems []lessonItemGroupResponse `json:"lesson_items"`
+}
+
+type lessonItemGroupResponse struct {
+	LessonGroupId string `json:"lesson_group_id"`
+	LessonItemId  string `json:"lesson_item_id"`
+	Content       string `json:"content"`
+	Order         uint32 `json:"order"`
+	Media         string `json:"media"`
+	IsDone        bool   `json:"is_done"`
+}
+
+// type ListLessonGroupResponse struct {
+// 	Id          string
+// 	Group       uint32
+// 	Description string
+// 	LessonId    string
+// 	LessonTitle string
+// 	LessonItem  []LessonItemGroupResponse
+// }
+
+// type LessonItemGroupResponse struct {
+// 	LessonGroupId string
+// 	LessonItemId  string
+// 	Content       string
+// 	Order         uint32
+// 	Media         string
+// 	IsDone        bool
+// }
 
 func (a handler) checkPermission(ctx context.Context, permission string) *constants.ErrorResponse {
 	claims, ok := ctx.Value(constants.ClaimsContextKey).(*objects.JWTClaims)

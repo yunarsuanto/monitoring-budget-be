@@ -102,12 +102,12 @@ func (a service) CreateLessonItem(ctx context.Context, req objects.CreateLessonI
 	}
 
 	createData := models.CreateLessonItem{
-		LessonId: req.LessonId,
-		Content:  req.Content,
-		Order:    req.Order,
-		Media:    req.Media,
-		Group:    req.Group,
-		IsDone:   req.IsDone,
+		LessonId:  req.LessonId,
+		Content:   req.Content,
+		Order:     req.Order,
+		Media:     req.Media,
+		Thumbnail: req.Thumbnail,
+		IsDone:    req.IsDone,
 	}
 
 	errs := a.LessonItemRepo.CreateLessonItem(ctx, tx, createData)
@@ -131,13 +131,13 @@ func (a service) UpdateLessonItem(ctx context.Context, req objects.UpdateLessonI
 	}
 
 	updateData := models.UpdateLessonItem{
-		Id:       req.Id,
-		LessonId: req.LessonId,
-		Content:  req.Content,
-		Order:    req.Order,
-		Media:    req.Media,
-		Group:    req.Group,
-		IsDone:   req.IsDone,
+		Id:        req.Id,
+		LessonId:  req.LessonId,
+		Content:   req.Content,
+		Order:     req.Order,
+		Media:     req.Media,
+		Thumbnail: req.Thumbnail,
+		IsDone:    req.IsDone,
 	}
 
 	errs := a.LessonItemRepo.UpdateLessonItem(ctx, tx, updateData)
@@ -165,6 +165,31 @@ func (a service) DeleteLessonItem(ctx context.Context, req objects.DeleteLessonI
 	}
 
 	errs := a.LessonItemRepo.DeleteLessonItem(ctx, tx, deleteData)
+	if errs != nil {
+		_ = tx.Rollback()
+		return errs
+	}
+
+	err = tx.Commit()
+	if err != nil {
+		_ = tx.Rollback()
+		return utils.ErrorInternalServer(err.Error())
+	}
+
+	return nil
+}
+func (a service) UpsertAssignGroup(ctx context.Context, req objects.UpsertAssignGroupRequest) *constants.ErrorResponse {
+	tx, err := a.Db.Begin(ctx)
+	if err != nil {
+		return utils.ErrorInternalServer(err.Error())
+	}
+
+	updateData := models.UpsertAssignGroup{
+		LessonItemId:  req.LessonItemId,
+		LessonGroupId: req.LessonGroupId,
+	}
+
+	errs := a.LessonItemRepo.UpsertAssignGroup(ctx, tx, updateData)
 	if errs != nil {
 		_ = tx.Rollback()
 		return errs

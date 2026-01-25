@@ -15,6 +15,11 @@ type LessonRepositoryInterface interface {
 	CreateLesson(ctx context.Context, tx *sqlx.Tx, data models.CreateLesson) (string, *constants.ErrorResponse)
 	UpdateLesson(ctx context.Context, tx *sqlx.Tx, data models.UpdateLesson) *constants.ErrorResponse
 	DeleteLesson(ctx context.Context, tx *sqlx.Tx, data models.DeleteLesson) *constants.ErrorResponse
+
+	UpsertGroup(ctx context.Context, tx *sqlx.Tx, data models.UpsertGroup) *constants.ErrorResponse
+
+	ListLessonGroup(ctx context.Context, tx *sqlx.Tx, pagination *objects.Pagination, lessonId string) ([]models.ListLessonGroup, *constants.ErrorResponse)
+	ListLessonByCategoryIds(ctx context.Context, tx *sqlx.Tx, categoryLessonIds []string) ([]models.ListLesson, *constants.ErrorResponse)
 }
 
 func NewLessonRepository() LessonRepositoryInterface {

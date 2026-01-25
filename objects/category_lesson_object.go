@@ -29,6 +29,8 @@ type ListCategoryLessonResponse struct {
 	Description        string
 	CategoryLessonType string
 	Media              string
+	CreatedAt          string
+	UpdatedAt          *string
 }
 
 type DetailCategoryLessonResponse struct {
@@ -45,4 +47,6 @@ type ListCategoryLessonPublicResponse struct {
 	Description        string
 	CategoryLessonType string
 	Media              string
+	CreatedAt          string
+	UpdatedAt          *string
 }

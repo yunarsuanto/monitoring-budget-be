@@ -111,6 +111,9 @@ func ValidFileMimeType() []string {
 		"image/bmp",
 		"image/tiff",
 		"image/svg+xml",
+		// json
+		"application/json",
+		"text/json",
 	}
 
 	mimeTypes = append(mimeTypes, ImageMimeType()...)

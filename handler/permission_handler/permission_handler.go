@@ -26,13 +26,13 @@ func (a handler) ListPermission(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var in listPermissionRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeUrlQueryParams(&in, r.URL.Query())
 	if errs != nil {
@@ -79,13 +79,13 @@ func (a handler) CreatePermission(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in createPermissionRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -119,13 +119,13 @@ func (a handler) UpdatePermission(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in updatePermissionRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -159,13 +159,13 @@ func (a handler) DeletePermission(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in deletePermissionRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {

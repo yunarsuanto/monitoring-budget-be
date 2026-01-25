@@ -31,15 +31,20 @@ func (a service) UploadMultipart(ctx context.Context, data objects.FileUploadMul
 	if err != nil {
 		return result, utils.ErrorInternalServer(err.Error())
 	}
-	fileByte := buf.Bytes()
+	// fileByte := buf.Bytes()
 
-	var errs *constants.ErrorResponse
-	fileByte, errs = utils.ResizeImage(fileByte, uint(a.Config.Server.MaxImageHeight))
-	if errs != nil {
-		return result, errs
-	}
+	// var errs *constants.ErrorResponse
+	// fileByte, errs = utils.ResizeImage(fileByte, uint(a.Config.Server.MaxImageHeight))
+	// if errs != nil {
+	// 	return result, errs
+	// }
 
-	tempFilePath, mimeType, errs := utils.CreateFileFromBytes(fileByte, fileName)
+	// tempFilePath, mimeType, errs := utils.CreateFileFromBytes(fileByte, fileName)
+	// if errs != nil {
+	// 	return result, errs
+	// }
+
+	tempFilePath, mimeType, errs := utils.CreateFileFromBytes(buf.Bytes(), fileName)
 	if errs != nil {
 		return result, errs
 	}
@@ -51,6 +56,45 @@ func (a service) UploadMultipart(ctx context.Context, data objects.FileUploadMul
 	result, errs = a.storeFile(data.Context, tempFilePath, mimeType)
 	if errs != nil {
 		return result, errs
+	}
+
+	return result, nil
+}
+
+func (a service) UploadMultipartLottie(ctx context.Context, data objects.FileUploadMultipartRequest) (objects.FileUpload, *constants.ErrorResponse) {
+	var result objects.FileUpload
+
+	fileName := fmt.Sprintf(
+		"temp/%s-%s",
+		utils.RandomString(40),
+		time.Now().Format("200601021504050700"),
+	)
+	checkFolderTempExists()
+
+	buf := bytes.NewBuffer(nil)
+	if _, err := io.Copy(buf, data.File); err != nil {
+		return result, utils.ErrorInternalServer(err.Error())
+	}
+
+	tempFilePath, mimeType, errs := utils.CreateFileFromBytes(buf.Bytes(), fileName)
+	if errs != nil {
+		return result, errs
+	}
+
+	if !utils.InArrayExist(mimeType, constants.ValidFileMimeType()) {
+		return result, constants.ErrInvalidMimeType
+	}
+
+	result.Path = utils.RandomString(32)
+
+	_, err := utils.NormalizeLottieZip(
+		tempFilePath,
+		"local",
+		result.Path,
+		a.Config.Server.AppUrlImage+result.Path+"/",
+	)
+	if err != nil {
+		return result, utils.ErrorInternalServer(err.Error())
 	}
 
 	return result, nil

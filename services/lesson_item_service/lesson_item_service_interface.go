@@ -17,6 +17,8 @@ type LessonItemServiceInterface interface {
 	CreateLessonItem(ctx context.Context, req objects.CreateLessonItemRequest) *constants.ErrorResponse
 	UpdateLessonItem(ctx context.Context, req objects.UpdateLessonItemRequest) *constants.ErrorResponse
 	DeleteLessonItem(ctx context.Context, req objects.DeleteLessonItemRequest) *constants.ErrorResponse
+
+	UpsertAssignGroup(ctx context.Context, req objects.UpsertAssignGroupRequest) *constants.ErrorResponse
 }
 
 func NewLessonItemService(repoCtx *repository.RepoCtx, infraCtx *infra.InfraCtx) LessonItemServiceInterface {

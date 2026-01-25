@@ -8,6 +8,7 @@ import (
 
 type FileHandlerInterface interface {
 	UploadMultipart(w http.ResponseWriter, r *http.Request)
+	UploadMultipartLottie(w http.ResponseWriter, r *http.Request)
 	UploadBase64(w http.ResponseWriter, r *http.Request)
 	GetUrl(w http.ResponseWriter, r *http.Request)
 }

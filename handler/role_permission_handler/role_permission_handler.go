@@ -25,13 +25,13 @@ func (a handler) UpsertRolePermission(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in upsertRolePermissionRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -66,13 +66,13 @@ func (a handler) DeleteRolePermission(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in deleteRolePermissionRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {

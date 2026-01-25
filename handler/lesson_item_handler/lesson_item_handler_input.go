@@ -20,13 +20,13 @@ type listLessonItemResponse struct {
 }
 
 type listLessonItemResponseData struct {
-	Id       string `json:"id"`
-	LessonId string `json:"lesson_id"`
-	Content  string `json:"content"`
-	Order    uint32 `json:"order"`
-	Media    string `json:"media"`
-	Group    uint32 `json:"group"`
-	IsDone   bool   `json:"is_done"`
+	Id        string `json:"id"`
+	LessonId  string `json:"lesson_id"`
+	Content   string `json:"content"`
+	Order     uint32 `json:"order"`
+	Media     string `json:"media"`
+	Thumbnail string `json:"thumbnail"`
+	IsDone    bool   `json:"is_done"`
 }
 
 type detailLessonItemRequest struct {
@@ -39,22 +39,22 @@ type detailLessonItemResponse struct {
 }
 
 type detailLessonItemResponseData struct {
-	Id       string `json:"id"`
-	LessonId string `json:"lesson_id"`
-	Content  string `json:"content"`
-	Order    uint32 `json:"order"`
-	Media    string `json:"media"`
-	Group    uint32 `json:"group"`
-	IsDone   bool   `json:"is_done"`
+	Id        string `json:"id"`
+	LessonId  string `json:"lesson_id"`
+	Content   string `json:"content"`
+	Order     uint32 `json:"order"`
+	Media     string `json:"media"`
+	Thumbnail string `json:"thumbnail"`
+	IsDone    bool   `json:"is_done"`
 }
 
 type createLessonItemRequest struct {
-	LessonId string `json:"lesson_id" schema:"lesson_id" validate:"required"`
-	Content  string `json:"content" schema:"content" validate:"required"`
-	Order    uint32 `json:"order" schema:"order" validate:"required"`
-	Media    string `json:"media" schema:"media" validate:"required"`
-	Group    uint32 `json:"group" schema:"group" validate:"required"`
-	IsDone   bool   `json:"is_done" schema:"is_done"`
+	LessonId  string `json:"lesson_id" schema:"lesson_id" validate:"required"`
+	Content   string `json:"content" schema:"content" validate:"required"`
+	Order     uint32 `json:"order" schema:"order" validate:"required"`
+	Media     string `json:"media" schema:"media" validate:"required"`
+	Thumbnail string `json:"thumbnail" schema:"thumbnail" validate:"omitempty"`
+	IsDone    bool   `json:"is_done" schema:"is_done"`
 }
 
 type createLessonItemResponse struct {
@@ -66,13 +66,13 @@ type createLessonItemResponseData struct {
 }
 
 type updateLessonItemRequest struct {
-	Id       string `json:"id" schema:"id" validate:"required,uuid"`
-	LessonId string `json:"lesson_id" schema:"lesson_id" validate:"required"`
-	Content  string `json:"content" schema:"content" validate:"required"`
-	Order    uint32 `json:"order" schema:"order" validate:"required"`
-	Media    string `json:"media" schema:"media" validate:"required"`
-	Group    uint32 `json:"group" schema:"group" validate:"required"`
-	IsDone   bool   `json:"is_done" schema:"is_done"`
+	Id        string `json:"id" schema:"id" validate:"required,uuid"`
+	LessonId  string `json:"lesson_id" schema:"lesson_id" validate:"required"`
+	Content   string `json:"content" schema:"content" validate:"required"`
+	Order     uint32 `json:"order" schema:"order" validate:"required"`
+	Media     string `json:"media" schema:"media" validate:"required"`
+	Thumbnail string `json:"thumbnail" schema:"thumbnail" validate:"omitempty"`
+	IsDone    bool   `json:"is_done" schema:"is_done"`
 }
 
 type updateLessonItemResponse struct {
@@ -93,6 +93,19 @@ type deleteLessonItemResponse struct {
 }
 
 type deleteLessonItemResponseData struct {
+}
+
+type upsertAssignGroupRequest struct {
+	LessonItemId  string `json:"lesson_item_id" schema:"lesson_item_id" validate:"required,uuid"`
+	LessonGroupId string `json:"lesson_group_id" schema:"lesson_group_id" validate:"required,uuid"`
+}
+
+type upsertAssignGroupResponse struct {
+	Meta common_input_handler.Meta      `json:"meta"`
+	Data *upsertAssignGroupResponseData `json:"data"`
+}
+
+type upsertAssignGroupResponseData struct {
 }
 
 func (a handler) checkPermission(ctx context.Context, permission string) *constants.ErrorResponse {

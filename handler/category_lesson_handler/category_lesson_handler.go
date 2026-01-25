@@ -22,13 +22,13 @@ func (a handler) ListCategoryLessonPublic(w http.ResponseWriter, r *http.Request
 	ctx := r.Context()
 
 	var in listCategoryLessonRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs := utils.DecodeUrlQueryParams(&in, r.URL.Query())
 	if errs != nil {
@@ -47,15 +47,25 @@ func (a handler) ListCategoryLessonPublic(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	dataLessons, errs := a.LessonService.ListLesson(ctx, pagination, data.Id)
+	categoryLessonIds := []string{}
+
+	if len(data) > 0 {
+		for _, v := range data {
+			categoryLessonIds = append(categoryLessonIds, v.Id)
+		}
+	}
+	dataLessons, errs := a.LessonService.ListLessonByCategoryIds(ctx, categoryLessonIds)
 	if errs != nil {
 		result = listCategoryLessonPublicResponse{Meta: utils.SetErrorMeta(errs, permission)}
 		utils.JSONResponse(w, errs.HttpCode, &result)
 		return
 	}
 
+	lessonMap := map[string][]objects.ListLessonResponse{}
 	lessonIds := []string{}
+
 	for _, v := range dataLessons {
+		lessonMap[v.CategoryLessonId] = append(lessonMap[v.CategoryLessonId], v)
 		lessonIds = append(lessonIds, v.Id)
 	}
 
@@ -72,36 +82,54 @@ func (a handler) ListCategoryLessonPublic(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	resultLessons := []listCategoryLessonPublicResponseDataLesson{}
-	for _, v := range dataLessons {
-		items := []listCategoryLessonPublicResponseDataLessonItem{}
-		for _, item := range dataLessonItems {
-			if item.LessonId == v.Id {
-				items = append(items, listCategoryLessonPublicResponseDataLessonItem{
-					Id:      item.Id,
-					Content: item.Content,
-					Order:   item.Order,
-					Media:   item.Media,
-				})
-			}
-		}
-		resultLessons = append(resultLessons, listCategoryLessonPublicResponseDataLesson{
-			Id:          v.Id,
-			Title:       v.Title,
-			Description: v.Description,
-			Level:       v.Level,
-			Media:       v.Media,
-			Items:       items,
-		})
+	itemMap := map[string][]objects.ListLessonItemResponse{}
+	for _, it := range dataLessonItems {
+		itemMap[it.LessonId] = append(itemMap[it.LessonId], it)
 	}
 
-	resultData := listCategoryLessonPublicResponseData{
-		Id:                 data.Id,
-		Title:              data.Title,
-		Description:        data.Description,
-		CategoryLessonType: data.CategoryLessonType,
-		Media:              data.Media,
-		Lessons:            resultLessons,
+	resultData := []listCategoryLessonPublicResponseData{}
+
+	for _, cat := range data {
+		groupedLessons := []listCategoryLessonPublicResponseDataLesson{}
+		for _, l := range lessonMap[cat.Id] {
+
+			lessonItems := []listCategoryLessonPublicResponseDataLessonItem{}
+			for _, it := range itemMap[l.Id] {
+				lessonItems = append(lessonItems, listCategoryLessonPublicResponseDataLessonItem{
+					Id:        it.Id,
+					Content:   it.Content,
+					Order:     it.Order,
+					Media:     it.Media,
+					Thumbnail: it.Thumbnail,
+					IsDone:    it.IsDone,
+					CreatedAt: it.CreatedAt,
+					UpdatedAt: utils.NullScan(it.UpdatedAt),
+				})
+			}
+
+			groupedLessons = append(groupedLessons, listCategoryLessonPublicResponseDataLesson{
+				Id:          l.Id,
+				Title:       l.Title,
+				Description: l.Description,
+				Level:       l.Level,
+				Media:       l.Media,
+				LessonType:  l.LessonType,
+				CreatedAt:   l.CreatedAt,
+				UpdatedAt:   utils.NullScan(l.UpdatedAt),
+				Items:       lessonItems,
+			})
+		}
+
+		resultData = append(resultData, listCategoryLessonPublicResponseData{
+			Id:                 cat.Id,
+			Title:              cat.Title,
+			Description:        cat.Description,
+			CategoryLessonType: cat.CategoryLessonType,
+			Media:              cat.Media,
+			CreatedAt:          cat.CreatedAt,
+			UpdatedAt:          utils.NullScan(cat.UpdatedAt),
+			Lessons:            groupedLessons,
+		})
 	}
 
 	result = listCategoryLessonPublicResponse{
@@ -125,14 +153,13 @@ func (a handler) ListCategoryLesson(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var in listCategoryLessonRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
-
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 	errs = utils.DecodeUrlQueryParams(&in, r.URL.Query())
 	if errs != nil {
 		result = listCategoryLessonResponse{Meta: utils.SetErrorMeta(errs, permission)}
@@ -142,7 +169,7 @@ func (a handler) ListCategoryLesson(w http.ResponseWriter, r *http.Request) {
 
 	pagination := objects.NewPagination()
 	pagination.MapFromRequest(in.PaginationRequest)
-	data, errs := a.CategoryLessonService.ListCategoryLesson(ctx, pagination)
+	data, errs := a.CategoryLessonService.ListCategoryLesson(ctx, pagination, in.CategoryLessonType)
 	if errs != nil {
 		result = listCategoryLessonResponse{Meta: utils.SetErrorMeta(errs, permission)}
 		utils.JSONResponse(w, errs.HttpCode, &result)
@@ -184,13 +211,13 @@ func (a handler) DetailCategoryLesson(w http.ResponseWriter, r *http.Request) {
 	var in detailCategoryLessonRequest
 	vars := mux.Vars(r)
 	in.Id = vars["id"]
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeUrlQueryParams(&in, r.URL.Query())
 	if errs != nil {
@@ -235,13 +262,13 @@ func (a handler) CreateCategoryLesson(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in createCategoryLessonRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -275,13 +302,13 @@ func (a handler) UpdateCategoryLesson(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in updateCategoryLessonRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -315,13 +342,13 @@ func (a handler) DeleteCategoryLesson(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in deleteCategoryLessonRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {

@@ -48,11 +48,16 @@ func adminRouter(handlerCtx *handler.HandlerCtx, mw middleware.MiddlewareInterfa
 
 	a.HandleFunc("/lesson/copy", handlerCtx.LessonHandler.CopyLessonItem).Methods(http.MethodPost)
 
+	a.HandleFunc("/lesson/get-group", handlerCtx.LessonHandler.ListLessonGroup).Methods(http.MethodGet)
+	a.HandleFunc("/lesson/upsert-group", handlerCtx.LessonHandler.UpsertGroup).Methods(http.MethodPatch)
+
 	a.HandleFunc("/lesson-item/get", handlerCtx.LessonItemHandler.ListLessonItem).Methods(http.MethodGet)
 	a.HandleFunc("/lesson-item/detail/{id}", handlerCtx.LessonItemHandler.DetailLessonItem).Methods(http.MethodGet)
 	a.HandleFunc("/lesson-item/create", handlerCtx.LessonItemHandler.CreateLessonItem).Methods(http.MethodPost)
 	a.HandleFunc("/lesson-item/update", handlerCtx.LessonItemHandler.UpdateLessonItem).Methods(http.MethodPatch)
 	a.HandleFunc("/lesson-item/delete", handlerCtx.LessonItemHandler.DeleteLessonItem).Methods(http.MethodDelete)
+
+	a.HandleFunc("/lesson-item/assign-group", handlerCtx.LessonItemHandler.UpsertAssignGroup).Methods(http.MethodPatch)
 
 	// a.HandleFunc("/location/province/get", handlerCtx.GeneralLocationHandler.GetListProvince).Methods(http.MethodGet)
 	// a.HandleFunc(utils.ParsePath("/notification/%s/detail", constants.IdPathVariable), handlerCtx.GeneralNotificationHandler.GetDetail).Methods(http.MethodGet)

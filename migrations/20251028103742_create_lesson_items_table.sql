@@ -8,7 +8,7 @@ CREATE TABLE "lesson_items"
   "content" TEXT NOT NULL DEFAULT '',
   "order" smallint NOT NULL DEFAULT 0,
   "media" character varying(100) NOT NULL,
-  "group" smallint NOT NULL DEFAULT 1,
+  -- "group" smallint NOT NULL DEFAULT 1,
   "is_done" boolean NOT NULL DEFAULT false,
   "created_by" uuid NULL REFERENCES "users" ("id") ON DELETE RESTRICT ON UPDATE CASCADE,
   "updated_by" uuid NULL REFERENCES "users" ("id") ON DELETE RESTRICT ON UPDATE CASCADE,

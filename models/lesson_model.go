@@ -3,14 +3,16 @@ package models
 const LessonDatatitle = "lesson"
 
 type ListLesson struct {
-	Id                  string `db:"id"`
-	Title               string `db:"title"`
-	Description         string `db:"description"`
-	CategoryLessonId    string `db:"category_lesson_id"`
-	LessonType          string `db:"lesson_type"`
-	Media               string `db:"media"`
-	CategoryLessonTitle string `db:"category_lesson_title"`
-	Level               uint32 `db:"level"`
+	Id                  string  `db:"id"`
+	Title               string  `db:"title"`
+	Description         string  `db:"description"`
+	CategoryLessonId    string  `db:"category_lesson_id"`
+	LessonType          string  `db:"lesson_type"`
+	Media               string  `db:"media"`
+	CategoryLessonTitle string  `db:"category_lesson_title"`
+	Level               uint32  `db:"level"`
+	CreatedAt           string  `db:"created_at"`
+	UpdatedAt           *string `db:"updated_at"`
 }
 
 func (ListLesson) ColumnQuery() string {
@@ -22,7 +24,9 @@ func (ListLesson) ColumnQuery() string {
 		u.lesson_type,
 		u.media,
 		cl.title as category_lesson_title,
-		u.level
+		u.level,
+		u.created_at,
+		u.updated_at
 	`
 }
 
@@ -128,5 +132,53 @@ type DeleteLesson struct {
 func (DeleteLesson) InsertQuery() string {
 	return `
 		DELETE FROM lessons WHERE id = :id
+	`
+}
+
+type UpsertGroup struct {
+	LessonId    string `db:"lesson_id"`
+	Group       uint32 `db:"group"`
+	Description string `db:"description"`
+}
+
+func (UpsertGroup) InsertQuery() string {
+	return `
+		INSERT INTO lesson_groups 
+		(
+			lesson_id,
+			"group",
+			description
+		) VALUES (
+			:lesson_id,
+			:group,
+			:description
+		)
+		ON CONFLICT (lesson_id, "group") 
+		DO UPDATE SET  description = EXCLUDED.description, updated_at = CURRENT_TIMESTAMP;
+	`
+}
+
+type ListLessonGroup struct {
+	Id          string `db:"id"`
+	Group       uint32 `db:"group"`
+	Description string `db:"description"`
+	LessonId    string `db:"lesson_id"`
+	LessonTitle string `db:"lesson_title"`
+}
+
+func (ListLessonGroup) ColumnQuery() string {
+	return `
+		u.id,
+		u.group,
+		u.description,
+		l.id as lesson_id,
+		l.title as lesson_title
+	`
+}
+
+func (ListLessonGroup) TableQuery() string {
+	return `
+		FROM lesson_groups u
+		JOIN lessons l ON l.id = u.lesson_id
 	`
 }

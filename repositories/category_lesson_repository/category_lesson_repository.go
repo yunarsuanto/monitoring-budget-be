@@ -13,20 +13,20 @@ import (
 
 type repository struct{}
 
-func (repository) ListCategoryLesson(ctx context.Context, tx *sqlx.Tx, pagination *objects.Pagination) ([]models.ListCategoryLesson, *constants.ErrorResponse) {
+func (repository) ListCategoryLesson(ctx context.Context, tx *sqlx.Tx, pagination *objects.Pagination, categoryLessonType string) ([]models.ListCategoryLesson, *constants.ErrorResponse) {
 	var result []models.ListCategoryLesson
 	var query models.ListCategoryLesson
 
 	params := []any{}
 
-	filterQuery, err := mapQueryFilterListCategoryLesson(pagination.Search, &params)
+	filterQuery, err := mapQueryFilterListCategoryLesson(pagination.Search, &params, categoryLessonType)
 	if err != nil {
 		return result, utils.ErrDatabase(err, models.CategoryLessonDataName)
 	}
 
 	getQuery := fmt.Sprintf("SELECT %s %s %s", query.ColumnQuery(), query.TableQuery(), filterQuery)
 	countQuery := fmt.Sprintf("SELECT COUNT(1) %s %s", query.TableQuery(), filterQuery)
-	if errs := utils.QueryOperation(&getQuery, [][2]string{{"u.title", constants.Ascending}}, pagination.Limit, pagination.Page); errs != nil {
+	if errs := utils.QueryOperation(&getQuery, [][2]string{{"u.created_at", constants.Descending}}, pagination.Limit, pagination.Page); errs != nil {
 		return result, errs
 	}
 	err = tx.SelectContext(
@@ -114,13 +114,13 @@ func (repository) DeleteCategoryLesson(ctx context.Context, tx *sqlx.Tx, data mo
 	return nil
 }
 
-func (repository) CategoryLessonPublic(ctx context.Context, tx *sqlx.Tx) (models.ListCategoryLesson, *constants.ErrorResponse) {
+func (repository) CategoryLessonPublic(ctx context.Context, tx *sqlx.Tx) ([]models.ListCategoryLesson, *constants.ErrorResponse) {
 	var result []models.ListCategoryLesson
 	var query models.ListCategoryLesson
 
 	params := []any{}
 
-	getQuery := fmt.Sprintf("SELECT %s %s %s", query.ColumnQuery(), query.TableQuery(), "WHERE u.title ILIKE '%Mengenal Hewan%'")
+	getQuery := fmt.Sprintf("SELECT %s %s %s", query.ColumnQuery(), query.TableQuery(), "ORDER BY u.created_at ASC LIMIT 4 OFFSET 0;")
 	err := tx.SelectContext(
 		ctx,
 		&result,
@@ -128,12 +128,8 @@ func (repository) CategoryLessonPublic(ctx context.Context, tx *sqlx.Tx) (models
 		params...,
 	)
 	if err != nil {
-		return query, utils.ErrDatabase(err, models.CategoryLessonDataName)
+		return result, utils.ErrDatabase(err, models.CategoryLessonDataName)
 	}
 
-	if len(result) > 0 {
-		query = result[0]
-	}
-
-	return query, nil
+	return result, nil
 }

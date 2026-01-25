@@ -27,13 +27,13 @@ func (a handler) ListLessonItem(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var in listLessonItemRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeUrlQueryParams(&in, r.URL.Query())
 	if errs != nil {
@@ -54,13 +54,13 @@ func (a handler) ListLessonItem(w http.ResponseWriter, r *http.Request) {
 	resultData := make([]*listLessonItemResponseData, len(data))
 	for i, v := range data {
 		resultData[i] = &listLessonItemResponseData{
-			Id:       v.Id,
-			LessonId: v.LessonId,
-			Content:  v.Content,
-			Order:    v.Order,
-			Media:    v.Media,
-			Group:    v.Group,
-			IsDone:   v.IsDone,
+			Id:        v.Id,
+			LessonId:  v.LessonId,
+			Content:   v.Content,
+			Order:     v.Order,
+			Media:     v.Media,
+			Thumbnail: v.Thumbnail,
+			IsDone:    v.IsDone,
 		}
 	}
 
@@ -88,13 +88,13 @@ func (a handler) DetailLessonItem(w http.ResponseWriter, r *http.Request) {
 	var in detailLessonItemRequest
 	vars := mux.Vars(r)
 	in.Id = vars["id"]
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeUrlQueryParams(&in, r.URL.Query())
 	if errs != nil {
@@ -112,12 +112,12 @@ func (a handler) DetailLessonItem(w http.ResponseWriter, r *http.Request) {
 	}
 
 	resultData := detailLessonItemResponseData{
-		Id:      data.Id,
-		Content: data.Content,
-		Order:   data.Order,
-		Media:   data.Media,
-		Group:   data.Group,
-		IsDone:  data.IsDone,
+		Id:        data.Id,
+		Content:   data.Content,
+		Order:     data.Order,
+		Media:     data.Media,
+		Thumbnail: data.Thumbnail,
+		IsDone:    data.IsDone,
 	}
 
 	result = detailLessonItemResponse{
@@ -140,13 +140,13 @@ func (a handler) CreateLessonItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in createLessonItemRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -180,13 +180,13 @@ func (a handler) UpdateLessonItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in updateLessonItemRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -220,13 +220,13 @@ func (a handler) DeleteLessonItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in deleteLessonItemRequest
-	defer func() {
-		a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
-			Request:      r,
-			Body:         utils.MaskBody(&in),
-			ResponseMeta: result.Meta,
-		})
-	}()
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
 
 	errs = utils.DecodeJson(&in, r.Body)
 	if errs != nil {
@@ -245,6 +245,46 @@ func (a handler) DeleteLessonItem(w http.ResponseWriter, r *http.Request) {
 
 	result = deleteLessonItemResponse{
 		Meta: utils.SetSuccessMeta("Delete LessonItem", permission),
+	}
+	utils.JSONResponse(w, result.Meta.Status, &result)
+}
+func (a handler) UpsertAssignGroup(w http.ResponseWriter, r *http.Request) {
+	var result upsertAssignGroupResponse
+	permission := constants.PermissionLessonItemUpdate
+
+	ctx := r.Context()
+	errs := a.checkPermission(ctx, permission)
+	if errs != nil {
+		result = upsertAssignGroupResponse{Meta: utils.SetErrorMeta(errs, permission)}
+		utils.JSONResponse(w, errs.HttpCode, &result)
+		return
+	}
+	var in upsertAssignGroupRequest
+	// defer func() {
+	// 	a.ActivityLogService.Create(ctx, objects.CreateActivityLog{
+	// 		Request:      r,
+	// 		Body:         utils.MaskBody(&in),
+	// 		ResponseMeta: result.Meta,
+	// 	})
+	// }()
+
+	errs = utils.DecodeJson(&in, r.Body)
+	if errs != nil {
+		result = upsertAssignGroupResponse{Meta: utils.SetErrorMeta(errs, permission)}
+		utils.JSONResponse(w, errs.HttpCode, &result)
+		return
+	}
+
+	req := objects.UpsertAssignGroupRequest(in)
+	errs = a.LessonItemService.UpsertAssignGroup(ctx, req)
+	if errs != nil {
+		result = upsertAssignGroupResponse{Meta: utils.SetErrorMeta(errs, permission)}
+		utils.JSONResponse(w, errs.HttpCode, &result)
+		return
+	}
+
+	result = upsertAssignGroupResponse{
+		Meta: utils.SetSuccessMeta("Upsert Assign Group", permission),
 	}
 	utils.JSONResponse(w, result.Meta.Status, &result)
 }

@@ -12,6 +12,8 @@ type LessonItemHandlerInterface interface {
 	CreateLessonItem(w http.ResponseWriter, r *http.Request)
 	UpdateLessonItem(w http.ResponseWriter, r *http.Request)
 	DeleteLessonItem(w http.ResponseWriter, r *http.Request)
+
+	UpsertAssignGroup(w http.ResponseWriter, r *http.Request)
 }
 
 func NewLessonItemHandler(serviceCtx *service.ServiceCtx) LessonItemHandlerInterface {

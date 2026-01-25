@@ -28,6 +28,7 @@ type ServerConfig struct {
 	AppName                string
 	FrontendUrl            string
 	AppUrl                 string
+	AppUrlImage            string
 	Addr                   string
 	WriteTimeout           int
 	ReadTimeout            int
