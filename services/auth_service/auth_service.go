@@ -3,7 +3,6 @@ package auth_service
 import (
 	"context"
 	"fmt"
-	"html/template"
 
 	"github.com/yunarsuanto/base-go/constants"
 	"github.com/yunarsuanto/base-go/infra/initiator/infra"
@@ -76,6 +75,7 @@ func (a service) Login(ctx context.Context, data objects.LoginRequest) (objects.
 func (a service) LoginWithGoogle(ctx context.Context, data objects.LoginWithGoogleRequest) (objects.LoginResponse, *constants.ErrorResponse) {
 	var result objects.LoginResponse
 	isSuperAdmin := false
+
 	tx, err := a.Db.Begin(ctx)
 	if err != nil {
 		return result, utils.ErrorInternalServer(err.Error())
@@ -83,55 +83,55 @@ func (a service) LoginWithGoogle(ctx context.Context, data objects.LoginWithGoog
 
 	claims, err := jwt.VerifyGoogleJWT(data.Token, a.Config.JwtConfig.ClientId)
 	if err != nil {
-		return result, utils.ErrorInternalServer(err.Error())
+		_ = tx.Rollback()
+		return result, constants.ErrTokenInvalid
 	}
+
 	if !claims.EmailVerified {
+		_ = tx.Rollback()
 		return result, constants.ErrInactiveGoogleAccount
 	}
 
 	userData, errs := a.UserRepo.GetByUsername(ctx, tx, claims.Email)
-	if errs != nil {
-		if errs.HttpCode != 404 {
-			_ = tx.Rollback()
-			return result, errs
-		}
+	if errs != nil && errs.HttpCode != 404 {
+		_ = tx.Rollback()
+		return result, errs
 	}
 
+	// ===== USER BARU =====
 	if userData.Id == "" {
-		pass, errHash := utils.HashPassword(utils.RandomString(10))
-		if errHash != nil {
-			return result, errs
-		}
+		pass, _ := utils.HashPassword(utils.RandomString(10))
+
 		errs = a.UserRepo.CreateUser(ctx, tx, models.CreateUser{
 			Username:   claims.Email,
 			Password:   pass,
-			IsActive:   false,
-			ProviderId: utils.ConvertStringToNil(data.Token),
+			IsActive:   true,
 			Provider:   utils.ConvertStringToNil("google"),
+			ProviderId: utils.ConvertStringToNil(data.Token),
 		})
 		if errs != nil {
 			_ = tx.Rollback()
 			return result, errs
 		}
+
 		userData, errs = a.UserRepo.GetByUsername(ctx, tx, claims.Email)
 		if errs != nil {
 			_ = tx.Rollback()
 			return result, errs
 		}
+
+		// Double check userData not empty after creation
+		if userData.Id == "" {
+			_ = tx.Rollback()
+			return result, utils.ErrorInternalServer("failed to create user")
+		}
+
 		errs = a.UserRepo.CreateUserProfile(ctx, tx, models.CreateUserProfile{
-			UserId:          userData.Id,
-			NationalId:      "",
-			Fullname:        fmt.Sprintf("%s %s", claims.GivenName, claims.FamilyName),
-			Email:           claims.Email,
-			Phone:           "",
-			Address:         "",
-			PostalCode:      "",
-			Age:             0,
-			Latitude:        0,
-			Longitude:       0,
-			ProfileImage:    claims.Picture,
-			NationalIdImage: "",
-			GuardianName:    "",
+			UserId:       userData.Id,
+			NationalId:   userData.Id, // Use userId as nationalId for uniqueness
+			Fullname:     fmt.Sprintf("%s %s", claims.GivenName, claims.FamilyName),
+			Email:        claims.Email,
+			ProfileImage: claims.Picture,
 		})
 		if errs != nil {
 			_ = tx.Rollback()
@@ -139,33 +139,17 @@ func (a service) LoginWithGoogle(ctx context.Context, data objects.LoginWithGoog
 		}
 	}
 
-	if !userData.IsActive {
-		randomString := utils.RandomString(10)
-		errs = a.UserRepo.UpdateTokenVerification(ctx, tx, models.UpdateUserTokenVerification{
-			Username: claims.Email,
-			Token:    randomString,
-		})
-		if errs != nil {
-			_ = tx.Rollback()
-			return result, errs
-		}
-		errs = a.Mailer.SendCustom(objects.SendCustomMailData{
-			To:      []string{claims.Email},
-			Title:   "verification mail",
-			Content: template.HTML(fmt.Sprintf(`klik link tersebur <a href="%s">klik untuk verifikasi</a> `, a.Config.Server.UrlFrontend+"/"+randomString)),
-		})
-		if errs != nil {
-			return result, constants.Error(403, "email tidak terkirim")
-		}
+	// Safety check before processing
+	if userData.Id == "" {
+		_ = tx.Rollback()
+		return result, utils.ErrorInternalServer("user data is empty")
+	}
 
-		if tx == nil {
-			return result, utils.ErrorInternalServer("transaction is nil")
-		}
-		err = tx.Commit()
-		if err != nil {
-			return result, utils.ErrorInternalServer(err.Error())
-		}
-		return result, constants.ErrVerifyActivation
+	// ===== PASTIKAN ROLE USER =====
+	errs = a.ensureUserRole(ctx, tx, userData.Id)
+	if errs != nil {
+		_ = tx.Rollback()
+		return result, errs
 	}
 
 	if userData.Username == "superadmin" {
@@ -178,43 +162,173 @@ func (a service) LoginWithGoogle(ctx context.Context, data objects.LoginWithGoog
 		return result, errs
 	}
 
-	claimsInDB, err := jwt.VerifyGoogleJWT(utils.NullScan(userData.ProviderId), a.Config.JwtConfig.ClientId)
-	if err != nil {
-		return result, utils.ErrorInternalServer(err.Error())
-	}
-
-	if claimsInDB.Email != claims.Email {
-		return result, constants.ErrEmailAndPasswordNotMatch
-	} else {
-		errs = a.UserRepo.UpdateUser(ctx, tx, models.UpdateUser{
-			Id:         userData.Id,
-			Username:   userData.Username,
-			ProviderId: utils.ToNullScan(data.Token, ""),
-		})
-		if errs != nil {
-			_ = tx.Rollback()
-			return result, errs
-		}
-	}
-
-	if userData.Username == "superadmin" {
+	if isSuperAdmin {
 		roleName = "superadmin"
 	}
 
-	result, errs = a.generateToken(ctx, data.Platform, "", userData, permissionData, isSuperAdmin, roleName)
+	result, errs = a.generateToken(
+		ctx,
+		data.Platform,
+		"",
+		userData,
+		permissionData,
+		isSuperAdmin,
+		roleName,
+	)
 	if errs != nil {
 		_ = tx.Rollback()
 		return result, errs
 	}
 
-	err = tx.Commit()
-	if err != nil {
-		_ = tx.Rollback()
+	if err := tx.Commit(); err != nil {
 		return result, utils.ErrorInternalServer(err.Error())
 	}
 
 	return result, nil
 }
+
+// func (a service) LoginWithGoogle(ctx context.Context, data objects.LoginWithGoogleRequest) (objects.LoginResponse, *constants.ErrorResponse) {
+// 	var result objects.LoginResponse
+// 	isSuperAdmin := false
+// 	tx, err := a.Db.Begin(ctx)
+// 	if err != nil {
+// 		return result, utils.ErrorInternalServer(err.Error())
+// 	}
+
+// 	claims, err := jwt.VerifyGoogleJWT(data.Token, a.Config.JwtConfig.ClientId)
+// 	if err != nil {
+// 		return result, utils.ErrorInternalServer(err.Error())
+// 	}
+// 	if !claims.EmailVerified {
+// 		return result, constants.ErrInactiveGoogleAccount
+// 	}
+
+// 	userData, errs := a.UserRepo.GetByUsername(ctx, tx, claims.Email)
+// 	if errs != nil {
+// 		if errs.HttpCode != 404 {
+// 			_ = tx.Rollback()
+// 			return result, errs
+// 		}
+// 	}
+
+// 	if userData.Id == "" {
+// 		pass, errHash := utils.HashPassword(utils.RandomString(10))
+// 		if errHash != nil {
+// 			return result, errs
+// 		}
+// 		errs = a.UserRepo.CreateUser(ctx, tx, models.CreateUser{
+// 			Username:   claims.Email,
+// 			Password:   pass,
+// 			IsActive:   false,
+// 			ProviderId: utils.ConvertStringToNil(data.Token),
+// 			Provider:   utils.ConvertStringToNil("google"),
+// 		})
+// 		if errs != nil {
+// 			_ = tx.Rollback()
+// 			return result, errs
+// 		}
+// 		userData, errs = a.UserRepo.GetByUsername(ctx, tx, claims.Email)
+// 		if errs != nil {
+// 			_ = tx.Rollback()
+// 			return result, errs
+// 		}
+// 		errs = a.UserRepo.CreateUserProfile(ctx, tx, models.CreateUserProfile{
+// 			UserId:          userData.Id,
+// 			NationalId:      "",
+// 			Fullname:        fmt.Sprintf("%s %s", claims.GivenName, claims.FamilyName),
+// 			Email:           claims.Email,
+// 			Phone:           "",
+// 			Address:         "",
+// 			PostalCode:      "",
+// 			Age:             0,
+// 			Latitude:        0,
+// 			Longitude:       0,
+// 			ProfileImage:    claims.Picture,
+// 			NationalIdImage: "",
+// 			GuardianName:    "",
+// 		})
+// 		if errs != nil {
+// 			_ = tx.Rollback()
+// 			return result, errs
+// 		}
+// 	}
+
+// 	if !userData.IsActive {
+// 		randomString := utils.RandomString(10)
+// 		errs = a.UserRepo.UpdateTokenVerification(ctx, tx, models.UpdateUserTokenVerification{
+// 			Username: claims.Email,
+// 			Token:    randomString,
+// 		})
+// 		if errs != nil {
+// 			_ = tx.Rollback()
+// 			return result, errs
+// 		}
+// 		errs = a.Mailer.SendCustom(objects.SendCustomMailData{
+// 			To:      []string{claims.Email},
+// 			Title:   "verification mail",
+// 			Content: template.HTML(fmt.Sprintf(`klik link tersebur <a href="%s">klik untuk verifikasi</a> `, a.Config.Server.UrlFrontend+"/"+randomString)),
+// 		})
+// 		if errs != nil {
+// 			return result, constants.Error(403, "email tidak terkirim")
+// 		}
+
+// 		if tx == nil {
+// 			return result, utils.ErrorInternalServer("transaction is nil")
+// 		}
+// 		err = tx.Commit()
+// 		if err != nil {
+// 			return result, utils.ErrorInternalServer(err.Error())
+// 		}
+// 		return result, constants.ErrVerifyActivation
+// 	}
+
+// 	if userData.Username == "superadmin" {
+// 		isSuperAdmin = true
+// 	}
+
+// 	roleName, permissionData, errs := a.getAdminPermissions(ctx, tx, userData.Id, isSuperAdmin)
+// 	if errs != nil {
+// 		_ = tx.Rollback()
+// 		return result, errs
+// 	}
+
+// 	claimsInDB, err := jwt.VerifyGoogleJWT(utils.NullScan(userData.ProviderId), a.Config.JwtConfig.ClientId)
+// 	if err != nil {
+// 		return result, utils.ErrorInternalServer(err.Error())
+// 	}
+
+// 	if claimsInDB.Email != claims.Email {
+// 		return result, constants.ErrEmailAndPasswordNotMatch
+// 	} else {
+// 		errs = a.UserRepo.UpdateUser(ctx, tx, models.UpdateUser{
+// 			Id:         userData.Id,
+// 			Username:   userData.Username,
+// 			ProviderId: utils.ToNullScan(data.Token, ""),
+// 		})
+// 		if errs != nil {
+// 			_ = tx.Rollback()
+// 			return result, errs
+// 		}
+// 	}
+
+// 	if userData.Username == "superadmin" {
+// 		roleName = "superadmin"
+// 	}
+
+// 	result, errs = a.generateToken(ctx, data.Platform, "", userData, permissionData, isSuperAdmin, roleName)
+// 	if errs != nil {
+// 		_ = tx.Rollback()
+// 		return result, errs
+// 	}
+
+// 	err = tx.Commit()
+// 	if err != nil {
+// 		_ = tx.Rollback()
+// 		return result, utils.ErrorInternalServer(err.Error())
+// 	}
+
+// 	return result, nil
+// }
 
 func (a service) Verify(ctx context.Context, data objects.VerifyRequest) (objects.LoginResponse, *constants.ErrorResponse) {
 	var result objects.LoginResponse
