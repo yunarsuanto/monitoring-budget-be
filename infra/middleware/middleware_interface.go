@@ -3,8 +3,8 @@ package middleware
 import (
 	"net/http"
 
-	"github.com/yunarsuanto/base-go/infra/initiator/infra"
-	"github.com/yunarsuanto/base-go/infra/initiator/repository"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/infra"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/repository"
 )
 
 type MiddlewareInterface interface {

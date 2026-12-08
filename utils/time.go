@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/robfig/cron/v3"
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 // TimeCountdown struct for time count down

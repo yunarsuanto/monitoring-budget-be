@@ -17,7 +17,7 @@ import (
 
 	"github.com/gabriel-vasile/mimetype"
 	"github.com/nfnt/resize"
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 type LottieAsset struct {

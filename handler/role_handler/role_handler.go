@@ -4,10 +4,10 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
-	"github.com/yunarsuanto/base-go/constants"
-	"github.com/yunarsuanto/base-go/infra/initiator/service"
-	"github.com/yunarsuanto/base-go/objects"
-	"github.com/yunarsuanto/base-go/utils"
+	"github.com/yunarsuanto/tulisanku-be/constants"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/service"
+	"github.com/yunarsuanto/tulisanku-be/objects"
+	"github.com/yunarsuanto/tulisanku-be/utils"
 )
 
 type handler struct {

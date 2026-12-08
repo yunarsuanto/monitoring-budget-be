@@ -1,16 +1,12 @@
 package repository
 
 import (
-	"github.com/yunarsuanto/base-go/repositories/activity_log_repository"
-	"github.com/yunarsuanto/base-go/repositories/category_lesson_repository"
-	"github.com/yunarsuanto/base-go/repositories/lesson_item_repository"
-	"github.com/yunarsuanto/base-go/repositories/lesson_repository"
-	"github.com/yunarsuanto/base-go/repositories/permission_repository"
-	"github.com/yunarsuanto/base-go/repositories/role_permission_repository"
-	"github.com/yunarsuanto/base-go/repositories/role_repository"
-	"github.com/yunarsuanto/base-go/repositories/user_progress_repository"
-	"github.com/yunarsuanto/base-go/repositories/user_repository"
-	"github.com/yunarsuanto/base-go/repositories/user_role_repository"
+	"github.com/yunarsuanto/tulisanku-be/repositories/activity_log_repository"
+	"github.com/yunarsuanto/tulisanku-be/repositories/permission_repository"
+	"github.com/yunarsuanto/tulisanku-be/repositories/role_permission_repository"
+	"github.com/yunarsuanto/tulisanku-be/repositories/role_repository"
+	"github.com/yunarsuanto/tulisanku-be/repositories/user_repository"
+	"github.com/yunarsuanto/tulisanku-be/repositories/user_role_repository"
 )
 
 type RepoCtx struct {
@@ -20,10 +16,6 @@ type RepoCtx struct {
 	ActivityLogRepo    activity_log_repository.ActivityLogRepositoryInterface
 	RoleRepo           role_repository.RoleRepositoryInterface
 	PermissionRepo     permission_repository.PermissionRepositoryInterface
-	CategoryLessonRepo category_lesson_repository.CategoryLessonRepositoryInterface
-	LessonRepo         lesson_repository.LessonRepositoryInterface
-	LessonItemRepo     lesson_item_repository.LessonItemRepositoryInterface
-	UserProgressRepo   user_progress_repository.UsersProgressRepositoryInterface
 }
 
 func InitRepoCtx() *RepoCtx {
@@ -34,9 +26,5 @@ func InitRepoCtx() *RepoCtx {
 		ActivityLogRepo:    activity_log_repository.NewActivityLogRepository(),
 		RoleRepo:           role_repository.NewRoleRepository(),
 		PermissionRepo:     permission_repository.NewPermissionRepository(),
-		CategoryLessonRepo: category_lesson_repository.NewCategoryLessonRepository(),
-		LessonRepo:         lesson_repository.NewLessonRepository(),
-		LessonItemRepo:     lesson_item_repository.NewLessonItemRepository(),
-		UserProgressRepo:   user_progress_repository.NewUsersProgressRepository(),
 	}
 }

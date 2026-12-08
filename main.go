@@ -4,10 +4,10 @@ import (
 	"embed"
 	"os"
 
-	"github.com/yunarsuanto/base-go/http"
-	log "github.com/yunarsuanto/base-go/infra/log"
-	"github.com/yunarsuanto/base-go/scripts"
-	"github.com/yunarsuanto/base-go/seeds"
+	"github.com/yunarsuanto/tulisanku-be/http"
+	log "github.com/yunarsuanto/tulisanku-be/infra/log"
+	"github.com/yunarsuanto/tulisanku-be/scripts"
+	"github.com/yunarsuanto/tulisanku-be/seeds"
 )
 
 //go:embed migrations/*.sql

@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"github.com/iancoleman/strcase"
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 func ErrDatabase(err error, table string) *constants.ErrorResponse {

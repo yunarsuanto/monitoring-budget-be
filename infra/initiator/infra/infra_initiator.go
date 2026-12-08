@@ -1,13 +1,13 @@
 package infra
 
 import (
-	"github.com/yunarsuanto/base-go/config"
-	"github.com/yunarsuanto/base-go/infra/db"
-	"github.com/yunarsuanto/base-go/infra/file"
-	"github.com/yunarsuanto/base-go/infra/firebase"
-	"github.com/yunarsuanto/base-go/infra/initiator/repository"
-	jwt "github.com/yunarsuanto/base-go/infra/jwt"
-	"github.com/yunarsuanto/base-go/infra/mail"
+	"github.com/yunarsuanto/tulisanku-be/config"
+	"github.com/yunarsuanto/tulisanku-be/infra/db"
+	"github.com/yunarsuanto/tulisanku-be/infra/file"
+	"github.com/yunarsuanto/tulisanku-be/infra/firebase"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/repository"
+	jwt "github.com/yunarsuanto/tulisanku-be/infra/jwt"
+	"github.com/yunarsuanto/tulisanku-be/infra/mail"
 
 	redis "github.com/go-redis/redis/v8"
 )

@@ -3,7 +3,7 @@ package role_permission_handler
 import (
 	"net/http"
 
-	"github.com/yunarsuanto/base-go/infra/initiator/service"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/service"
 )
 
 type RolePermissionHandlerInterface interface {

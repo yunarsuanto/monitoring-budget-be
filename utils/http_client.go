@@ -11,7 +11,7 @@ import (
 	"strings"
 
 	log "github.com/sirupsen/logrus"
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 func client() *http.Client {

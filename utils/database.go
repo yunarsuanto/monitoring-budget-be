@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 func checkOrderKeyRegex(order string) bool {

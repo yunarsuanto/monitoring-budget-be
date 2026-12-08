@@ -6,7 +6,7 @@ import (
 	"time"
 
 	log "github.com/sirupsen/logrus"
-	"github.com/yunarsuanto/base-go/config"
+	"github.com/yunarsuanto/tulisanku-be/config"
 
 	"github.com/go-redis/redis/v8"
 )

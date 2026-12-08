@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"github.com/go-redis/redis/v8"
-	"github.com/yunarsuanto/base-go/config"
-	"github.com/yunarsuanto/base-go/constants"
-	"github.com/yunarsuanto/base-go/objects"
-	"github.com/yunarsuanto/base-go/utils"
+	"github.com/yunarsuanto/tulisanku-be/config"
+	"github.com/yunarsuanto/tulisanku-be/constants"
+	"github.com/yunarsuanto/tulisanku-be/objects"
+	"github.com/yunarsuanto/tulisanku-be/utils"
 
 	"github.com/dgrijalva/jwt-go"
 )

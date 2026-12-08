@@ -10,7 +10,7 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/yunarsuanto/base-go/config"
+	"github.com/yunarsuanto/tulisanku-be/config"
 
 	"github.com/jmoiron/sqlx"
 

@@ -4,9 +4,9 @@ import (
 	"context"
 
 	"github.com/jmoiron/sqlx"
-	"github.com/yunarsuanto/base-go/constants"
-	"github.com/yunarsuanto/base-go/models"
-	"github.com/yunarsuanto/base-go/objects"
+	"github.com/yunarsuanto/tulisanku-be/constants"
+	"github.com/yunarsuanto/tulisanku-be/models"
+	"github.com/yunarsuanto/tulisanku-be/objects"
 )
 
 type UserRepositoryInterface interface {

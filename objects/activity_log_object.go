@@ -3,7 +3,7 @@ package objects
 import (
 	"net/http"
 
-	common_input_handler "github.com/yunarsuanto/base-go/handler"
+	common_input_handler "github.com/yunarsuanto/tulisanku-be/handler"
 )
 
 type CreateActivityLog struct {

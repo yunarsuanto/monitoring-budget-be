@@ -4,12 +4,12 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/yunarsuanto/base-go/constants"
-	common_input_handler "github.com/yunarsuanto/base-go/handler"
-	"github.com/yunarsuanto/base-go/infra/initiator/infra"
-	"github.com/yunarsuanto/base-go/infra/initiator/repository"
-	"github.com/yunarsuanto/base-go/objects"
-	"github.com/yunarsuanto/base-go/utils"
+	"github.com/yunarsuanto/tulisanku-be/constants"
+	common_input_handler "github.com/yunarsuanto/tulisanku-be/handler"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/infra"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/repository"
+	"github.com/yunarsuanto/tulisanku-be/objects"
+	"github.com/yunarsuanto/tulisanku-be/utils"
 )
 
 type accessTokenMiddleware struct {

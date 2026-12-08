@@ -5,7 +5,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/xuri/excelize/v2"
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 type ExcelStyles struct {

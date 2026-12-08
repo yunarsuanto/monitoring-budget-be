@@ -6,7 +6,7 @@ import (
 
 	"github.com/MicahParks/keyfunc"
 	"github.com/golang-jwt/jwt/v4"
-	"github.com/yunarsuanto/base-go/objects"
+	"github.com/yunarsuanto/tulisanku-be/objects"
 )
 
 const googleJWKSURL = "https://www.googleapis.com/oauth2/v3/certs"

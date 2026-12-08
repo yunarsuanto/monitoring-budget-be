@@ -21,7 +21,7 @@ import (
 
 	"github.com/dongri/phonenumber"
 	"github.com/google/uuid"
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 
 	log "github.com/sirupsen/logrus"
 

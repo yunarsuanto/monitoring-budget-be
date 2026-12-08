@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yunarsuanto/base-go/utils"
+	"github.com/yunarsuanto/tulisanku-be/utils"
 )
 
 func GenerateHandlerInterface(name string) {
@@ -15,7 +15,7 @@ func GenerateHandlerInterface(name string) {
 		import (
 			"net/http"
 
-			"github.com/yunarsuanto/base-go/infra/initiator/service"
+			"github.com/yunarsuanto/tulisanku-be/infra/initiator/service"
 		)
 
 		type %sHandlerInterface interface {

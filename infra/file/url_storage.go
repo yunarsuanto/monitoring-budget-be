@@ -4,8 +4,8 @@ import (
 	"errors"
 	"io"
 
-	"github.com/yunarsuanto/base-go/config"
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/config"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 func NewUrlStorage(cfg *config.Config) StorageInterface {

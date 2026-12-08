@@ -5,7 +5,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 
 	log "github.com/sirupsen/logrus"
 )

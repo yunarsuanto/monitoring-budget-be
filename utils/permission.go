@@ -3,7 +3,7 @@ package utils
 import (
 	"context"
 
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 func VerifyPermission(ctx context.Context, permission string) *constants.ErrorResponse {

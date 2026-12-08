@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 const NotificationTemplateDataName = "templat notifikasi"

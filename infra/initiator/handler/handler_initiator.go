@@ -1,17 +1,17 @@
 package handler
 
 import (
-	"github.com/yunarsuanto/base-go/handler/auth_handler"
-	"github.com/yunarsuanto/base-go/handler/category_lesson_handler"
-	"github.com/yunarsuanto/base-go/handler/file_handler"
-	"github.com/yunarsuanto/base-go/handler/lesson_handler"
-	"github.com/yunarsuanto/base-go/handler/lesson_item_handler"
-	"github.com/yunarsuanto/base-go/handler/permission_handler"
-	"github.com/yunarsuanto/base-go/handler/role_handler"
-	"github.com/yunarsuanto/base-go/handler/role_permission_handler"
-	"github.com/yunarsuanto/base-go/handler/user_handler"
-	"github.com/yunarsuanto/base-go/handler/user_role_handler"
-	"github.com/yunarsuanto/base-go/infra/initiator/service"
+	"github.com/yunarsuanto/tulisanku-be/handler/auth_handler"
+	"github.com/yunarsuanto/tulisanku-be/handler/category_lesson_handler"
+	"github.com/yunarsuanto/tulisanku-be/handler/file_handler"
+	"github.com/yunarsuanto/tulisanku-be/handler/lesson_handler"
+	"github.com/yunarsuanto/tulisanku-be/handler/lesson_item_handler"
+	"github.com/yunarsuanto/tulisanku-be/handler/permission_handler"
+	"github.com/yunarsuanto/tulisanku-be/handler/role_handler"
+	"github.com/yunarsuanto/tulisanku-be/handler/role_permission_handler"
+	"github.com/yunarsuanto/tulisanku-be/handler/user_handler"
+	"github.com/yunarsuanto/tulisanku-be/handler/user_role_handler"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/service"
 )
 
 type HandlerCtx struct {

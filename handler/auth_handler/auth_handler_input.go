@@ -1,6 +1,6 @@
 package auth_handler
 
-import common_input_handler "github.com/yunarsuanto/base-go/handler"
+import common_input_handler "github.com/yunarsuanto/tulisanku-be/handler"
 
 type loginRequest struct {
 	Username string `json:"username" validate:"required"`

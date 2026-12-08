@@ -8,8 +8,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yunarsuanto/base-go/config"
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/config"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 func NewLocalStorage(cfg *config.Config) StorageInterface {

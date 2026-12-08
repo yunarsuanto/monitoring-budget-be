@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yunarsuanto/base-go/utils"
+	"github.com/yunarsuanto/tulisanku-be/utils"
 )
 
 func GenerateRepositoryMap(name string) {

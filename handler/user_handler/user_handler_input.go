@@ -1,10 +1,10 @@
 package user_handler
 
 import (
-	"github.com/yunarsuanto/base-go/constants"
-	common_input_handler "github.com/yunarsuanto/base-go/handler"
-	"github.com/yunarsuanto/base-go/objects"
-	"github.com/yunarsuanto/base-go/utils"
+	"github.com/yunarsuanto/tulisanku-be/constants"
+	common_input_handler "github.com/yunarsuanto/tulisanku-be/handler"
+	"github.com/yunarsuanto/tulisanku-be/objects"
+	"github.com/yunarsuanto/tulisanku-be/utils"
 	"golang.org/x/net/context"
 )
 

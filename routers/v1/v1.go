@@ -2,8 +2,8 @@ package v1
 
 import (
 	"github.com/gorilla/mux"
-	"github.com/yunarsuanto/base-go/infra/initiator/handler"
-	"github.com/yunarsuanto/base-go/infra/middleware"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/handler"
+	"github.com/yunarsuanto/tulisanku-be/infra/middleware"
 )
 
 func V1Router(handlerCtx *handler.HandlerCtx, mw middleware.MiddlewareInterface, r *mux.Router) {

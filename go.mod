@@ -1,4 +1,4 @@
-module github.com/yunarsuanto/base-go
+module github.com/yunarsuanto/tulisanku-be
 
 go 1.24.3
 

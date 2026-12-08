@@ -5,12 +5,12 @@ import (
 	"database/sql"
 	"encoding/json"
 
-	"github.com/yunarsuanto/base-go/constants"
-	"github.com/yunarsuanto/base-go/infra/initiator/infra"
-	"github.com/yunarsuanto/base-go/infra/initiator/repository"
-	"github.com/yunarsuanto/base-go/models"
-	"github.com/yunarsuanto/base-go/objects"
-	"github.com/yunarsuanto/base-go/utils"
+	"github.com/yunarsuanto/tulisanku-be/constants"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/infra"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/repository"
+	"github.com/yunarsuanto/tulisanku-be/models"
+	"github.com/yunarsuanto/tulisanku-be/objects"
+	"github.com/yunarsuanto/tulisanku-be/utils"
 )
 
 type activityLogService struct {

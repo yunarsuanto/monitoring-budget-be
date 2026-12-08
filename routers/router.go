@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/yunarsuanto/base-go/config"
-	"github.com/yunarsuanto/base-go/infra/initiator/handler"
-	"github.com/yunarsuanto/base-go/infra/middleware"
-	v1 "github.com/yunarsuanto/base-go/routers/v1"
+	"github.com/yunarsuanto/tulisanku-be/config"
+	"github.com/yunarsuanto/tulisanku-be/infra/initiator/handler"
+	"github.com/yunarsuanto/tulisanku-be/infra/middleware"
+	v1 "github.com/yunarsuanto/tulisanku-be/routers/v1"
 
 	"github.com/gorilla/mux"
 )

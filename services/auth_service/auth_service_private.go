@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"github.com/jmoiron/sqlx"
-	"github.com/yunarsuanto/base-go/constants"
-	"github.com/yunarsuanto/base-go/models"
-	"github.com/yunarsuanto/base-go/objects"
+	"github.com/yunarsuanto/tulisanku-be/constants"
+	"github.com/yunarsuanto/tulisanku-be/models"
+	"github.com/yunarsuanto/tulisanku-be/objects"
 )
 
 func (a service) getAdminPermissions(ctx context.Context, tx *sqlx.Tx, userId string, isSuperAdmin bool) (string, []models.GetPermissionName, *constants.ErrorResponse) {

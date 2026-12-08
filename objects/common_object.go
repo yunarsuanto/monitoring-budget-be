@@ -3,8 +3,8 @@ package objects
 import (
 	"math"
 
-	"github.com/yunarsuanto/base-go/constants"
-	common_input_handler "github.com/yunarsuanto/base-go/handler"
+	"github.com/yunarsuanto/tulisanku-be/constants"
+	common_input_handler "github.com/yunarsuanto/tulisanku-be/handler"
 )
 
 type Pagination struct {

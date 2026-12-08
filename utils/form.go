@@ -6,7 +6,7 @@ import (
 	"strconv"
 
 	"github.com/go-playground/validator/v10"
-	"github.com/yunarsuanto/base-go/constants"
+	"github.com/yunarsuanto/tulisanku-be/constants"
 )
 
 func ValidateFormDefaultValue(inputType, defaultValue string, enums []string) *constants.ErrorResponse {
